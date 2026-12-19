@@ -3,5 +3,11 @@ package main
 import "fmt"
 
 func main() {
-	fmt.Println("Pulse is alive")
+	url := "https://example.com"
+	latencyMs := 42
+	statusCode := 200
+	up := true
+	var errText string
+
+	fmt.Println(url, statusCode, up, errText, latencyMs)
 }
