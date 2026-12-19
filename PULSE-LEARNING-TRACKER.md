@@ -8,14 +8,14 @@
 ## 1. Where We Left Off (Live Resume Point)
 
 - **Current Project:** Project 1 — Pulse (Service Health Checker)
-- **Current Stage:** Stage 0 — Setup (In Progress)
-- **Current Step:** Stage 0 — Inspect initial repo files, stage them, and make the first commit
-- **Waiting On Learner:** Inspect `.gitignore`, `README.md`, `docs/notes.md`, `docs/recall.md`, run `git status`, then stage and make the first commit (`git add` + `git commit`).
-- **Files Created So Far:** `PULSE-PROJECT-SPEC.md`, `PULSE-LEARNING-TRACKER.md`, `.gitignore`, `README.md`, `docs/notes.md`, `docs/recall.md`, `.git/` initialized (`main` branch, 0 commits).
-- **Next Steps After Current Question:**
-  1. Learner stages all initial files and runs `git commit` (explaining commit messages and `git log`).
-  2. Confirm target GitHub account (`sharath018`) and create/connect remote repo + `git push`.
-  3. Run a trivial Go program check (`Stage 0 Exit Check`), add Stage 0 recall items, and hand over to Stage 1.
+- **Current Stage:** Stage 0 — Setup (**Completed** — ready for Stage 1 in a fresh chat)
+- **Current Step:** Start of Stage 1 — Recall Check + First Feature Branch
+- **Waiting On Learner:** Starting Stage 1 fresh chat using the one-line handover prompt (after verifying Stage 0 final commit & push).
+- **Files Created So Far:** `PULSE-PROJECT-SPEC.md`, `PULSE-LEARNING-TRACKER.md`, `.gitignore`, `README.md`, `docs/notes.md`, `docs/recall.md`, `go.mod`, `main.go`.
+- **Next Steps When Resuming in Stage 1:**
+  1. **5-min Recall (no notes):** Ask the 4 due Stage 0 recall items (`R1`–`R4`) from `docs/recall.md` / Section 6E—especially checking `go.mod` definition and `git status` two-way comparison.
+  2. **Git Branching Intro:** Teach branches (`git switch -c feat/check-one-url`) before writing Stage 1 code so `main` stays clean and we practice PRs at the end of Stage 1.
+  3. **Stage 1 Go Fundamentals:** Introduce `go build`, `go fmt`, `go vet`, variables (`:=`), basic types, functions & multiple return values, `if err != nil`, structs (`Result`), `net/http` (`http.Get` + closing body), `time`, and CLI args (`os.Args`) step-by-step via Read → Predict → Run → Break → Fix → Modify → Commit → Teach back.
 
 ---
 
@@ -31,6 +31,7 @@
 - **Simple, plain, everyday English:** Keep explanations short, casual, and easy to read—sounding like natural conversation (matching the learner's own straightforward English), not formal or textbook-like.
 - **Keep it brief:** Don't try too hard or write long paragraphs. Explain an idea in 2–4 short lines, then move straight to checking understanding or trying it out.
 - **Clear over clever:** Use plain words first; only introduce technical terms when needed, and explain them simply right away.
+- **No analogies — ever:** Never use analogies or metaphors (no "like a packing box", "like an ID card", "like a photo album", etc.). Explain what the code, command, or tool actually does in direct, literal, plain terms.
 
 ### Assume Zero Knowledge in Go & Git
 Do **not** assume prior knowledge of:
@@ -133,10 +134,10 @@ Git and GitHub proficiency are **required completion criteria** for Pulse and ev
 ### Git & GitHub Topic Checklist
 | Topic | Target Stage | Status | Notes / Verified By |
 |---|---|---|---|
-| What version control is & why it exists | Stage 0 | Pending | |
-| Git repositories, `.git`, and the working tree | Stage 0 | In Progress | `git init` run; `.git` created on `main` |
-| Staging (`git add`, `git add -p`), commits, and Git history (`git log`, `git show`, `git diff`) | Stage 0–1 | Pending | |
-| Remote repositories, GitHub push, pull, and clone | Stage 0–1 | Pending | |
+| What version control is & why it exists | Stage 0 | Practiced | Covered snapshots & why VCS exists |
+| Git repositories, `.git`, and the working tree | Stage 0 | Practiced | `git init`, `.git`, working tree vs clean state |
+| Staging (`git add`, `git add -p`), commits, and Git history (`git log`, `git show`, `git diff`) | Stage 0–1 | In Progress | First commit `71f91a6` made on `main` |
+| Remote repositories, GitHub push, pull, and clone | Stage 0–1 | In Progress | Created `sharath018/pulse` (`origin`) and pushed `main` (`git push -u origin main`) |
 | Branches (`git switch -c`) and merging | Stage 1–2 | Pending | |
 | Pull requests and code review workflow (even as solo dev) | Stage 1–2 | Pending | |
 | Undoing safely (`git restore`, `git revert`, `git stash`) | Stage 2–3 | Pending | |
@@ -156,7 +157,7 @@ Git and GitHub proficiency are **required completion criteria** for Pulse and ev
 - **Go Version:** `go1.24.4 linux/amd64` (Verified 2026-12-18)
 - **Git Version:** `git version 2.47.3` (Verified 2026-12-19)
 - **Git Config (`user.name` / `user.email`):** `Sharath Kumar` / `sharathkumar03218@gmail.com` (`init.defaultbranch=main`, `gh auth git-credential` helper)
-- **GitHub Account / Remote URL:** `gh` authenticated — active: `sharath018` (also logged in: `sharath-afk`); remote not created yet
+- **GitHub Account / Remote URL:** `sharath018` (`origin` → `https://github.com/sharath018/pulse.git`, public)
 - **Editor & Go Extension (`gopls`):** VS Code (`/usr/bin/code`) with `golang.go` extension and `/home/Sharu/go/bin/gopls` installed
 
 ---
@@ -165,7 +166,7 @@ Git and GitHub proficiency are **required completion criteria** for Pulse and ev
 
 | Stage | Focus | Status | Exit Check Criteria | Date Completed |
 |---|---|---|---|---|
-| **Stage 0** | Setup, Tools, Git Init, First Push | **In Progress** | Runs trivial Go program, commits via terminal, pushes to GitHub | — |
+| **Stage 0** | Setup, Tools, Git Init, First Push | **Completed** | Runs trivial Go program, commits via terminal, pushes to GitHub | 2026-12-19 |
 | **Stage 1** | Hello, Pulse (`pulse check <url>`) | Not Started | Explains `err != nil` & why no exceptions; reads whole program aloud; ≥4 meaningful commits | — |
 | **Stage 2** | Many URLs (config, JSON, `internal/`, tests) | Not Started | Draws config-to-report data flow by hand; writes table-driven test unaided; `go test ./...` passes | — |
 | **Stage 3** | Make It Fast & Safe (goroutines, channels, `context`, `-race`) | Not Started | Explains goroutine vs thread & data races; `go test -race ./...` clean; clean Ctrl+C shutdown | — |
@@ -178,24 +179,34 @@ Git and GitHub proficiency are **required completion criteria** for Pulse and ev
 ## 6. Competency & Understanding Ledger
 
 ### A. Concepts Covered
-- *(None yet — starting Stage 0)*
+- Version control purpose, `.git` database vs working tree, staging area (`git add`), commits (`git commit`), `git status` two comparisons, `.gitignore`, remotes (`origin`), `git push -u origin main`.
+- Go basics: `go version`, `go mod init` / `go.mod`, `gopls` in VS Code, `package main`, `import "fmt"`, `func main()`, `go run`.
 
 ### B. Concepts Verified as Understood
 *(Only add after passing: explain + read + modify + debug + why it works)*
-- *(None yet)*
+- Working tree vs staging area vs commit (explained accurately in learner's own words).
+- `.gitignore` purpose (correctly predicted ignored build binary won't appear in `git status`).
+- Basic Go entry file (`import "fmt"`, `func main()`, `fmt.Println` — predicted, typed, and ran cleanly).
 
 ### C. Concepts Struggled With / Needs Revision
-- *(None yet)*
+- `git status` two-way comparison (why one file can appear in both staged and unstaged sections at once) — revisit via Recall `R2`.
+- `go.mod` definition & purpose (initially unclear; explained at end of Stage 0) — verify via Recall `R3`.
+- `package main` meaning (answered "idk" initially; explained, verify via Recall `R4`).
 
 ### D. Exercises Completed
-- *(None yet)*
+- Initialized Git repo (`git init`), tested partial staging (`git add PULSE-PROJECT-SPEC.md` + `git status`), and created first commit (`71f91a6`).
+- Created public GitHub repo `sharath018/pulse` (`gh repo create`) and pushed `main` (`git push -u origin main`).
+- Initialized Go module (`go.mod`), wrote `main.go` (`Pulse is alive`), and ran it (`go run main.go`).
 
 ### E. Spaced Recall Queue
 *(Active recall schedule: 1 day → 3 days → 7 days → 14 days → Graduated. Reset to 1 day if answered incorrectly.)*
 
 | ID | Question | Type | Added | Next Review | Interval | Status |
 |---|---|---|---|---|---|---|
-| — | *(Recall items will be added at the end of Stage 0)* | — | — | — | — | — |
+| R1 | In Git, what is the difference between your working tree, staging area, and a commit? | Explain | 2026-12-19 | 2026-12-20 | 1d | Due |
+| R2 | Why can `git status` show the exact same file under both "Changes to be committed" and "Changes not staged for commit"? | Predict / Explain | 2026-12-19 | 2026-12-20 | 1d | Due |
+| R3 | What is `go.mod` for, and why do we create it at the project root? | Explain | 2026-12-19 | 2026-12-20 | 1d | Due |
+| R4 | What does `package main` tell Go when running a program? | Explain | 2026-12-19 | 2026-12-20 | 1d | Due |
 
 ---
 
@@ -210,6 +221,15 @@ Git and GitHub proficiency are **required completion criteria** for Pulse and ev
   - Run `go version` in the terminal and paste the output (or confirm if Go needs to be installed).
 - **Next session focus:**
   - Complete Stage 0 setup checklist, introduce version control concepts from scratch, initialize Git, make the first terminal commit, and push to GitHub.
+
+### Session 1 — Stage 0 Setup, First Git Workflow & First Go Program (2026-12-19)
+- **What happened:**
+  - Verified tooling: Go `1.24.4 linux/amd64`, Git `2.47.3`, GitHub CLI (`sharath018` active), VS Code + `golang.go` + `gopls`.
+  - Learned Git from scratch: working tree vs staging area vs commit, `git init`, `git add`, `git status` (including the tricky dual staged+unstaged behavior), `.gitignore`, and `.git/`.
+  - Created Stage 0 starter files (`.gitignore`, `README.md`, `docs/notes.md`, `docs/recall.md`), made initial commit `71f91a6`, created GitHub repo `https://github.com/sharath018/pulse.git`, and pushed `main`.
+  - Initialized Go module (`go mod init github.com/sharath018/pulse`), wrote `main.go` (`Pulse is alive`), and ran `go run main.go`.
+  - Learner gave own-words teach-back for working tree, staging area, and commit; recorded 4 spaced-recall items (`R1`–`R4`) for Stage 1 opener.
+- **Stage 0 Exit Check:** Ran trivial Go program + committed + pushed to GitHub. Ready for Stage 1 (`pulse check <url>`).
 
 ---
 
