@@ -8,10 +8,10 @@
 ## 1. Where We Left Off (Live Resume Point)
 
 - **Current Project:** Project 1 — Pulse (Service Health Checker)
-- **Current Stage:** Stage 1 — Hello, Pulse (**In Progress** on branch `feat/check-one-url`, commit `e43f31c`)
+- **Current Stage:** Stage 1 — Hello, Pulse (**In Progress** on branch `feat/check-one-url`, latest commit `ed9a91c`)
 - **Current Step:** Step 3 (`net/http` + `http.Get` + `if err != nil` + `defer resp.Body.Close()`) **completed** (Read → Predict → Run → Break → Fix → Modify → Commit → Teach back)
-- **Waiting On Learner:** Next session starts with due recall (`R4`, `R8`, `R9`–`R13` on `2026-12-22`), then continues Stage 1 with measuring latency using the `time` package.
-- **Files Created So Far:** `PULSE-PROJECT-SPEC.md`, `PULSE-LEARNING-TRACKER.md`, `AGENTS.md` (untracked), `.gitignore`, `README.md`, `docs/notes.md`, `docs/recall.md`, `go.mod`, `main.go`.
+- **Waiting On Learner:** Next session starts with due recall (`R4`, `R8`, `R9`–`R13`, due `2026-12-22`), then continues Stage 1 with measuring latency using the `time` package.
+- **Files Created So Far:** `PULSE-PROJECT-SPEC.md`, `PULSE-LEARNING-TRACKER.md`, `AGENTS.md`, `.gitignore`, `README.md`, `docs/notes.md`, `docs/recall.md`, `go.mod`, `main.go`.
 - **Next Steps When Resuming Stage 1:**
   1. **5-min Recall (no notes):** Ask due items `R4`, `R8`, `R9`–`R13` from `docs/recall.md` / Section 6E.
   2. **Latency (`time` package):** measure the duration of the request with `time.Now()` and `time.Since`, print milliseconds.
@@ -141,7 +141,7 @@ Git and GitHub proficiency are **required completion criteria** for Pulse and ev
 |---|---|---|---|
 | What version control is & why it exists | Stage 0 | Practiced | Covered snapshots & why VCS exists |
 | Git repositories, `.git`, `HEAD`, and the working tree | Stage 0 | Practiced | `git init`, `.git`, working tree vs clean state |
-| Staging (`git add`, `git add -p`), commits, and inspecting history (`git status`, `git diff`, `git diff --staged`, `git log --oneline --graph`, `git show`) | Stage 0–2 | In Progress | Commits `71f91a6`, `f20aa25`, `3b71b53`, `94b2f05`, `e43f31c`; practiced `git diff` and `git diff --staged`; add `git add -p`, `git show`, `--graph` next |
+| Staging (`git add`, `git add -p`), commits, and inspecting history (`git status`, `git diff`, `git diff --staged`, `git log --oneline --graph`, `git show`) | Stage 0–2 | In Progress | Commits `71f91a6`, `f20aa25`, `3b71b53`, `94b2f05`, `e43f31c`, `d7f4d32`, `ed9a91c`; practiced `git diff` and `git diff --staged`; add `git add -p`, `git show`, `--graph` next |
 | Remote repositories, `origin`, `git push`, `git fetch`, `git pull`, `git clone` | Stage 0–6 | In Progress | `sharath018/pulse` pushed; `fetch`/`pull` in Stage 1–2; `clone` in Stage 6 |
 | Branches (`git switch -c`, `git branch`, `git branch -d`), branch naming (`feat/`, `fix/`, `docs/`, `test/`), never working directly on `main` | Stage 1–2 | In Progress | Created and committed on `feat/check-one-url` (`git switch -c`); verified `main` stayed at `f20aa25` |
 | Merging (`git merge`, fast-forward vs merge commit) & keeping branches up to date (`git merge` vs `git rebase` essentials) | Stage 1–4 | Pending | |
@@ -294,8 +294,9 @@ Pulse is a solo local CLI/API project with no multi-person team or production se
   - Fix: restored `err` and the `if err != nil` check. Modify: printed `resp.Status` and added `defer resp.Body.Close()` after the error check (caught initially placed inside the error branch via `git diff`).
   - Committed `e43f31c` (`feat: check one URL with http.Get`).
   - Learner completed teach-backs for Session 2 and Session 3 in `docs/notes.md`; added recall items `R9`–`R13`.
+  - Committed docs updates: `d7f4d32` (`docs: record stage 1 http.Get session and recall items`) and `ed9a91c` (`docs: add agent tutoring rules`).
 - **Next session focus:** recall `R4`, `R8`, `R9`–`R13`, then measuring latency with the `time` package.
-- **Open item:** `AGENTS.md` is untracked; commit it separately as a `docs:` commit. Documentation updates from this session still need to be committed.
+- **Open item:** None. After this wrap-up tracker update is committed, the working tree is clean.
 
 ---
 
