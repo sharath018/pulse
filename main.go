@@ -1,13 +1,16 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"net/http"
+)
 
 func main() {
-	url := "https://example.com"
-	latencyMs := 42
-	statusCode := 200
-	up := true
-	var errText string
-
-	fmt.Println(url, statusCode, up, errText, latencyMs)
+	resp, err := http.Get("https://example.com")
+	if err != nil {
+		fmt.Println("Error:", err)
+		return
+	}
+	defer resp.Body.Close()
+	fmt.Println("status:", resp.Status)
 }
