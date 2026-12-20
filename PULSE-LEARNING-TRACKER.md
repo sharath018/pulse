@@ -8,14 +8,14 @@
 ## 1. Where We Left Off (Live Resume Point)
 
 - **Current Project:** Project 1 — Pulse (Service Health Checker)
-- **Current Stage:** Stage 1 — Hello, Pulse (**In Progress** on branch `feat/check-one-url`, commit `3b71b53`)
-- **Current Step:** Step 3 — `net/http` (`http.Get`) + multiple return values + `if err != nil` (Read → Predict not started yet)
-- **Waiting On Learner:** Tomorrow, start with due recall (`R3`–`R8`), then do the Step 3 `http.Get` prediction for a working URL, a 404 URL, and a non-existent domain.
-- **Files Created So Far:** `PULSE-PROJECT-SPEC.md`, `PULSE-LEARNING-TRACKER.md`, `.gitignore`, `README.md`, `docs/notes.md`, `docs/recall.md`, `go.mod`, `main.go`.
+- **Current Stage:** Stage 1 — Hello, Pulse (**In Progress** on branch `feat/check-one-url`, commit `e43f31c`)
+- **Current Step:** Step 3 (`net/http` + `http.Get` + `if err != nil` + `defer resp.Body.Close()`) **completed** (Read → Predict → Run → Break → Fix → Modify → Commit → Teach back)
+- **Waiting On Learner:** Next session starts with due recall (`R4`, `R8`, `R9`–`R13` on `2026-12-22`), then continues Stage 1 with measuring latency using the `time` package.
+- **Files Created So Far:** `PULSE-PROJECT-SPEC.md`, `PULSE-LEARNING-TRACKER.md`, `AGENTS.md` (untracked), `.gitignore`, `README.md`, `docs/notes.md`, `docs/recall.md`, `go.mod`, `main.go`.
 - **Next Steps When Resuming Stage 1:**
-  1. **5-min Recall (no notes):** Ask due items `R3`–`R8` from `docs/recall.md` / Section 6E (`R1`–`R2` moved to 3d → `2026-12-22`).
-  2. **Step 3 (`net/http` + `if err != nil`):** Read → Predict → Run → Break (pass bad URL, remove `err != nil` check) → Fix → Modify (`resp.Status` + `defer resp.Body.Close()`).
-  3. **Remaining Stage 1 Steps:** Measure latency (`time`), read URL from CLI args (`os.Args`), `Result` struct + helper function, commit in small steps, push branch, open and self-review first PR on GitHub.
+  1. **5-min Recall (no notes):** Ask due items `R4`, `R8`, `R9`–`R13` from `docs/recall.md` / Section 6E.
+  2. **Latency (`time` package):** measure the duration of the request with `time.Now()` and `time.Since`, print milliseconds.
+  3. **Remaining Stage 1 Steps:** read URL from CLI args (`os.Args`), `Result` struct + helper function, commit in small steps (2/4 feature commits done: `3b71b53`, `e43f31c`), push branch, open and self-review first PR on GitHub.
 
 ---
 
@@ -141,7 +141,7 @@ Git and GitHub proficiency are **required completion criteria** for Pulse and ev
 |---|---|---|---|
 | What version control is & why it exists | Stage 0 | Practiced | Covered snapshots & why VCS exists |
 | Git repositories, `.git`, `HEAD`, and the working tree | Stage 0 | Practiced | `git init`, `.git`, working tree vs clean state |
-| Staging (`git add`, `git add -p`), commits, and inspecting history (`git status`, `git diff`, `git diff --staged`, `git log --oneline --graph`, `git show`) | Stage 0–2 | In Progress | Commits `71f91a6`, `f20aa25`, `3b71b53`; practiced `git diff` and `git diff --staged`; add `git add -p`, `git show`, `--graph` next |
+| Staging (`git add`, `git add -p`), commits, and inspecting history (`git status`, `git diff`, `git diff --staged`, `git log --oneline --graph`, `git show`) | Stage 0–2 | In Progress | Commits `71f91a6`, `f20aa25`, `3b71b53`, `94b2f05`, `e43f31c`; practiced `git diff` and `git diff --staged`; add `git add -p`, `git show`, `--graph` next |
 | Remote repositories, `origin`, `git push`, `git fetch`, `git pull`, `git clone` | Stage 0–6 | In Progress | `sharath018/pulse` pushed; `fetch`/`pull` in Stage 1–2; `clone` in Stage 6 |
 | Branches (`git switch -c`, `git branch`, `git branch -d`), branch naming (`feat/`, `fix/`, `docs/`, `test/`), never working directly on `main` | Stage 1–2 | In Progress | Created and committed on `feat/check-one-url` (`git switch -c`); verified `main` stayed at `f20aa25` |
 | Merging (`git merge`, fast-forward vs merge commit) & keeping branches up to date (`git merge` vs `git rebase` essentials) | Stage 1–4 | Pending | |
@@ -180,7 +180,7 @@ Pulse is a solo local CLI/API project with no multi-person team or production se
 | Stage | Focus | Status | Exit Check Criteria | Date Completed |
 |---|---|---|---|---|
 | **Stage 0** | Setup, Tools, Git Init, First Push | **Completed** | Runs trivial Go program, commits via terminal, pushes to GitHub | 2026-12-19 |
-| **Stage 1** | Hello, Pulse (`pulse check <url>`) | In Progress | Explains `err != nil` & why no exceptions; reads whole program aloud; ≥4 meaningful commits (1/4 done: `3b71b53`) | — |
+| **Stage 1** | Hello, Pulse (`pulse check <url>`) | In Progress | Explains `err != nil` & why no exceptions; reads whole program aloud; ≥4 meaningful commits (2/4 done: `3b71b53`, `e43f31c`) | — |
 | **Stage 2** | Many URLs (config, JSON, `internal/`, tests) | Not Started | Draws config-to-report data flow by hand; writes table-driven test unaided; `go test ./...` passes | — |
 | **Stage 3** | Make It Fast & Safe (goroutines, channels, `context`, `-race`) | Not Started | Explains goroutine vs thread & data races; `go test -race ./...` clean; clean Ctrl+C shutdown | — |
 | **Stage 4** | Make It a Service (`net/http` JSON API, middleware, `slog`, store interface) | Not Started | Traces any request through files from memory; explains middleware & store interface; `httptest` tests pass | — |
@@ -196,6 +196,11 @@ Pulse is a solo local CLI/API project with no multi-person team or production se
 - Go basics: `go version`, `go mod init` / `go.mod`, package vs module vs module path, `gopls` in VS Code, `package main`, `import "fmt"`, `func main()`, `go run`, `go fmt ./...`, `go vet ./...`, `go build`, `./pulse`.
 - Git branching basics: `git branch`, `git switch -c` (vs older `git checkout -b`), branch naming (`feat/`), `git diff`, `git diff --staged`, `git log --oneline -n 3`.
 - Go variables & types: `:=` vs `var`, basic types (`string`, `int`, `bool`), zero values (`""`, `0`, `false`), unused local variable compile error (`declared and not used`).
+- `net/http` client basics: `http.Get`, its two return values (`resp *http.Response`, `err error`), redirects, and `resp.Body.Close()`.
+- HTTP status codes vs Go `error` values: 404/500 are completed replies with `err == nil`; `resp.StatusCode` / `resp.Status` hold the result.
+- Multiple return values and the blank identifier `_`.
+- `nil` and nil pointer dereference; reading a runtime panic and its stack trace (`main.go:10`, `exit status 2`).
+- `defer`: the call is delayed until the surrounding function returns, but its arguments are read at the `defer` line.
 
 ### B. Concepts Verified as Understood
 *(Only add after passing: explain + read + modify + debug + why it works)*
@@ -204,11 +209,17 @@ Pulse is a solo local CLI/API project with no multi-person team or production se
 - `.gitignore` purpose (correctly predicted compiled `pulse` binary won't appear in `git status`).
 - Basic Go entry file (`import "fmt"`, `func main()`, `fmt.Println` — predicted, typed, and ran cleanly).
 - Package vs module count (correctly answered 1 module, 2 packages after `internal/checker` example).
+- `http.Get` two return values and the error/status split (predicted working URL → `200` and missing host → error line; needed explanation for 404 before running `status: 404`; ran all three).
+- Why `resp` must not be used after ignoring `err` (explained the `_` nil pointer panic).
+- `defer` placement after the error check (spotted the misplaced `defer` in `git diff` and fixed it).
 
 ### C. Concepts Struggled With / Needs Revision
 - `go.mod` / module / package / module path exact definitions (needed plain-English breakdown without undefined terms) — verify via `R3` & `R5`.
 - `package main` meaning (re-explained) — verify via `R4`.
 - Zero value initially assumed to be `0` for `string` — verify via `R6`.
+- `nil` and pointer meaning needed plain-English re-explanation — verify via `R13`.
+- Why `defer` reads `resp.Body` at the `defer` line — re-explained; verify via `R12`.
+- Initially placed `defer resp.Body.Close()` inside `if err != nil` — caught via `git diff` review.
 
 ### D. Exercises Completed
 - Initialized Git repo (`git init`), tested partial staging (`git add PULSE-PROJECT-SPEC.md` + `git status`), and created first commit (`71f91a6`).
@@ -217,6 +228,9 @@ Pulse is a solo local CLI/API project with no multi-person team or production se
 - Created branch `feat/check-one-url` (`git switch -c`), keeping `main` clean at `f20aa25`.
 - Predicted, ran, broke (unused `latencyMs`), fixed, and modified sample result variables in `main.go`.
 - Ran `go fmt ./...`, `go vet ./...`, `go build`, `./pulse`, `git diff`, `git diff --staged`, and committed `3b71b53` (`feat: add sample check result variables`).
+- Predicted and ran `http.Get` for `https://example.com`, `https://httpbin.org/status/404`, and `https://pulse-missing-host.invalid`.
+- Broke the code: removed the error check → `declared and not used: err`; ignored `err` with `_` → `panic: runtime error: invalid memory address or nil pointer dereference` at `main.go:10`; tried `http://` → `http: no Host in request URL`.
+- Fixed the error check, added `defer resp.Body.Close()` after the `if` block, printed `resp.Status`, ran `go fmt ./...`, `go vet ./...`, `git diff`, `git diff --staged`, and committed `e43f31c` (`feat: check one URL with http.Get`).
 
 ### E. Spaced Recall Queue
 *(Active recall schedule: 1 day → 3 days → 7 days → 14 days → Graduated. Reset to 1 day if answered incorrectly.)*
@@ -225,12 +239,17 @@ Pulse is a solo local CLI/API project with no multi-person team or production se
 |---|---|---|---|---|---|---|
 | R1 | In Git, what is the difference between your working tree, staging area, and a commit? | Explain | 2026-12-19 | 2026-12-22 | 3d | Scheduled |
 | R2 | Why can `git status` show the exact same file under both "Changes to be committed" and "Changes not staged for commit"? | Predict / Explain | 2026-12-19 | 2026-12-22 | 3d | Scheduled |
-| R3 | What is `go.mod` for, and why do we create it at the project root? | Explain | 2026-12-19 | 2026-12-20 | 1d | Due |
-| R4 | What does `package main` tell Go when running a program? | Explain | 2026-12-19 | 2026-12-20 | 1d | Due |
-| R5 | What is the difference between a Go package, a Go module, and the module path? | Compare / Explain | 2026-12-20 | 2026-12-21 | 1d | Due |
-| R6 | What is the zero value of `int`, `bool`, and `string` in Go? | Predict | 2026-12-20 | 2026-12-21 | 1d | Due |
-| R7 | What happens in Go when you declare a local variable and never use it? | Explain | 2026-12-20 | 2026-12-21 | 1d | Due |
-| R8 | What does `git switch -c feat/check-one-url` do, and does it change the commit `main` points to? | Explain | 2026-12-20 | 2026-12-21 | 1d | Due |
+| R3 | What is `go.mod` for, and why do we create it at the project root? | Explain | 2026-12-19 | 2026-12-24 | 3d | Scheduled |
+| R4 | What does `package main` tell Go when running a program? | Explain | 2026-12-19 | 2026-12-22 | 1d | Reset (could not recall) |
+| R5 | What is the difference between a Go package, a Go module, and the module path? | Compare / Explain | 2026-12-20 | 2026-12-24 | 3d | Scheduled |
+| R6 | What is the zero value of `int`, `bool`, and `string` in Go? | Predict | 2026-12-20 | 2026-12-24 | 3d | Scheduled |
+| R7 | What happens in Go when you declare a local variable and never use it? | Explain | 2026-12-20 | 2026-12-24 | 3d | Scheduled |
+| R8 | What does `git switch -c feat/check-one-url` do, and does it change the commit `main` points to? | Explain | 2026-12-20 | 2026-12-22 | 1d | Reset (missed second part) |
+| R9 | What two values does `http.Get` return, and what does `err != nil` mean? | Explain | 2026-12-21 | 2026-12-22 | 1d | Due |
+| R10 | A URL returns 404. Is `err` nil or non-nil, and where is the 404 stored? | Predict / Explain | 2026-12-21 | 2026-12-22 | 1d | Due |
+| R11 | Why does reading `resp.StatusCode` after ignoring `err` with `_` cause a panic? | Explain | 2026-12-21 | 2026-12-22 | 1d | Due |
+| R12 | What does `defer resp.Body.Close()` do, and where should it go? | Explain | 2026-12-21 | 2026-12-22 | 1d | Due |
+| R13 | What is `nil`, and what does a nil pointer mean? | Explain | 2026-12-21 | 2026-12-22 | 1d | Due |
 
 ---
 
@@ -265,6 +284,18 @@ Pulse is a solo local CLI/API project with no multi-person team or production se
   - Stopped right before Step 3 (`http.Get` + `if err != nil` prediction) to resume tomorrow.
 - **Recall items added:** `R5`–`R8` (1d, due `2026-12-21`).
 - **Teach-back:** Pending learner's own 3–4 sentence entry in `docs/notes.md`.
+
+### Session 3 — Stage 1: `http.Get`, Errors & `defer` (2026-12-20 / 2026-12-21)
+- **What happened:**
+  - Ran due recall `R3`–`R8` from memory. Correct: `R3`, `R5`, `R6`, `R7` → moved to 3d (`2026-12-24`). `R4` (`package main`) could not be recalled and `R8` missed the second part → both reset to 1d (`2026-12-22`) after explanation.
+  - Read `go doc net/http.Get` together and broke down the signature, `Response`, `error`, `nil`, redirects, and why 404 is not a Go error.
+  - Ran Step 3 loop: predicted and ran `https://example.com` (`status: 200`), `https://httpbin.org/status/404` (`status: 404`), and `https://pulse-missing-host.invalid` (`error: ... no such host`).
+  - Break steps: removed error check → `declared and not used: err`; ignored `err` with `_` → runtime panic `nil pointer dereference` at `main.go:10`; tried `http://` → `http: no Host in request URL`.
+  - Fix: restored `err` and the `if err != nil` check. Modify: printed `resp.Status` and added `defer resp.Body.Close()` after the error check (caught initially placed inside the error branch via `git diff`).
+  - Committed `e43f31c` (`feat: check one URL with http.Get`).
+  - Learner completed teach-backs for Session 2 and Session 3 in `docs/notes.md`; added recall items `R9`–`R13`.
+- **Next session focus:** recall `R4`, `R8`, `R9`–`R13`, then measuring latency with the `time` package.
+- **Open item:** `AGENTS.md` is untracked; commit it separately as a `docs:` commit. Documentation updates from this session still need to be committed.
 
 ---
 
