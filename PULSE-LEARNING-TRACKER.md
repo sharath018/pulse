@@ -8,14 +8,15 @@
 ## 1. Where We Left Off (Live Resume Point)
 
 - **Current Project:** Project 1 — Pulse (Service Health Checker)
-- **Current Stage:** Stage 0 — Setup (**Completed** — ready for Stage 1 in a fresh chat)
-- **Current Step:** Start of Stage 1 — Recall Check + First Feature Branch
-- **Waiting On Learner:** Starting Stage 1 fresh chat using the one-line handover prompt (after verifying Stage 0 final commit & push).
-- **Files Created So Far:** `PULSE-PROJECT-SPEC.md`, `PULSE-LEARNING-TRACKER.md`, `.gitignore`, `README.md`, `docs/notes.md`, `docs/recall.md`, `go.mod`, `main.go`.
-- **Next Steps When Resuming in Stage 1:**
-  1. **5-min Recall (no notes):** Ask the 4 due Stage 0 recall items (`R1`–`R4`) from `docs/recall.md` / Section 6E—especially checking `go.mod` definition and `git status` two-way comparison.
-  2. **Git Branching Intro:** Teach branches (`git switch -c feat/check-one-url`) before writing Stage 1 code so `main` stays clean and we practice PRs at the end of Stage 1.
-  3. **Stage 1 Go Fundamentals:** Introduce `go build`, `go fmt`, `go vet`, variables (`:=`), basic types, functions & multiple return values, `if err != nil`, structs (`Result`), `net/http` (`http.Get` + closing body), `time`, and CLI args (`os.Args`) step-by-step via Read → Predict → Run → Break → Fix → Modify → Commit → Teach back.
+- **Current Stage:** Stage 1 — Hello, Pulse (**In Progress** on branch `feat/check-one-url`, latest commit `f771c41` (docs), latest feature commit `80e4277`, branch pushed to `origin`; `main.go` has an uncommitted `Result` struct block)
+- **Current Step:** Step 6 — `Result` struct + helper function (**In Progress**). The `Result` type is declared in `main.go` (uncommitted), the `checkURL` helper function is not written yet.
+- **Completed This Session (2026-12-21 → 2026-12-23):** recall run; latency with `time.Now` / `time.Since` / `.Milliseconds()` (commit `e0ace22`); `os.Args` reading + argument guard with `len` / `||` / `!=` (commit `80e4277`); branch pushed with `git push -u`.
+- **Waiting On Learner:** (1) Predict the zero-value output for `var r Result`; (2) write `checkURL(url string) (Result, error)` and use it in `main`; (3) commit, push, open + self-review the first PR, merge, tag `stage-1-done`; (4) teach-back + recall items.
+- **Files Created So Far:** `PULSE-PROJECT-SPEC.md`, `PULSE-LEARNING-TRACKER.md`, `AGENTS.md`, `.gitignore`, `README.md`, `docs/notes.md`, `docs/recall.md`, `go.mod`, `main.go`.
+- **Next Steps When Resuming Stage 1:**
+  1. **5-min Recall (no notes):** `R1`, `R2`, `R10` are overdue (due `2026-12-22`); `R3`, `R4`–`R9`, `R11`–`R13` are due `2026-12-24`.
+  2. **Finish Step 6:** predict `var r Result` zero values, then write the `checkURL` helper returning a `Result` (with error wrapping `%w`).
+  3. **Stage 1 exit:** read the whole program aloud, explain `err != nil` and why Go has no exceptions, commit, push, PR, self-review, merge, tag `stage-1-done`.
 
 ---
 
@@ -31,6 +32,7 @@
 - **Simple, plain, everyday English:** Keep explanations short, casual, and easy to read—sounding like natural conversation (matching the learner's own straightforward English), not formal or textbook-like.
 - **Keep it brief:** Don't try too hard or write long paragraphs. Explain an idea in 2–4 short lines, then move straight to checking understanding or trying it out.
 - **Clear over clever:** Use plain words first; only introduce technical terms when needed, and explain them simply right away.
+- **Define every new term before using it:** Never use a Go/Git/engineering term (like "module", "package", "module path", "hash", "pointer", etc.) inside an explanation of something else unless it has already been defined simply first. When introducing a new term, define it directly in one plain sentence.
 - **No analogies — ever:** Never use analogies or metaphors (no "like a packing box", "like an ID card", "like a photo album", etc.). Explain what the code, command, or tool actually does in direct, literal, plain terms.
 
 ### Assume Zero Knowledge in Go & Git
@@ -131,21 +133,33 @@ Git and GitHub proficiency are **required completion criteria** for Pulse and ev
 4. **Never dump commands to blind-copy.**
 5. **Gradually introduce real open-source practices:** branch-per-change, descriptive commits (Conventional Commits), self-reviewed PRs, issues, tags/releases, and basic CI.
 
-### Git & GitHub Topic Checklist
+### Git & GitHub Topic Checklist (Merged with Learner's Field Guide)
+
+> Source absorbed: `/home/Sharu/Documents/MY-OWN-WORK/GIT-GITHUB-FIELD-GUIDE/` — all practical Git/GitHub habits are integrated directly into Pulse below. Topics that need a deployed server or multi-person team are flagged separately for a future project.
+
+#### A. Covered Directly Inside Pulse
 | Topic | Target Stage | Status | Notes / Verified By |
 |---|---|---|---|
 | What version control is & why it exists | Stage 0 | Practiced | Covered snapshots & why VCS exists |
-| Git repositories, `.git`, and the working tree | Stage 0 | Practiced | `git init`, `.git`, working tree vs clean state |
-| Staging (`git add`, `git add -p`), commits, and Git history (`git log`, `git show`, `git diff`) | Stage 0–1 | In Progress | First commit `71f91a6` made on `main` |
-| Remote repositories, GitHub push, pull, and clone | Stage 0–1 | In Progress | Created `sharath018/pulse` (`origin`) and pushed `main` (`git push -u origin main`) |
-| Branches (`git switch -c`) and merging | Stage 1–2 | Pending | |
-| Pull requests and code review workflow (even as solo dev) | Stage 1–2 | Pending | |
-| Undoing safely (`git restore`, `git revert`, `git stash`) | Stage 2–3 | Pending | |
-| Merge conflicts and manual resolution | Stage 2–3 | Pending | |
-| Tags, semantic versioning, and GitHub Releases | Stage 1–5 | Pending | Stage-end tags (`stage-1-done`, etc.) |
-| GitHub Issues and collaboration practices | Stage 3–4 | Pending | Track bugs/tasks as real issues |
-| GitHub Actions and basic CI (`go test`, `go vet`) | Stage 4–5 | Pending | |
-| History forensics (`git blame`, `git bisect`) | Stage 6 | Pending | |
+| Git repositories, `.git`, `HEAD`, and the working tree | Stage 0 | Practiced | `git init`, `.git`, working tree vs clean state |
+| Staging (`git add`, `git add -p`), commits, and inspecting history (`git status`, `git diff`, `git diff --staged`, `git log --oneline --graph`, `git show`) | Stage 0–2 | In Progress | Commits `71f91a6`, `f20aa25`, `3b71b53`, `94b2f05`, `e43f31c`, `d7f4d32`, `ed9a91c`, `4184322`, `e0ace22`, `80e4277`; practiced `git diff`, `git diff --staged`, `git show --stat HEAD`, `git diff HEAD~1`, `git log --oneline --graph --all` (tutor demo); `git add -p` still pending |
+| Remote repositories, `origin`, `git push`, `git fetch`, `git pull`, `git clone` | Stage 0–6 | In Progress | `sharath018/pulse` pushed; `git push -u origin feat/check-one-url` practiced; `git fetch origin`, `git ls-remote origin`, `git branch -vv` used to inspect the remote; `pull`/`clone` pending |
+| Branches (`git switch -c`, `git branch`, `git branch -d`), branch naming (`feat/`, `fix/`, `docs/`, `test/`), never working directly on `main` | Stage 1–2 | In Progress | Created and committed on `feat/check-one-url` (`git switch -c`); verified `main` stayed at `f20aa25` |
+| Merging (`git merge`, fast-forward vs merge commit) & keeping branches up to date (`git merge` vs `git rebase` essentials) | Stage 1–4 | Pending | |
+| Pull requests & review workflow (PR description What/Why/How to test/Risk, self-reviewing diff before push, responding to review comments, merge vs squash vs rebase merge on GitHub, deleting merged branches) | Stage 1–4 | Pending | First PR at Stage 1; simulated review feedback starting Stage 1–2 |
+| Undoing & recovering safely (`git restore`, `git restore --staged`, `git commit --amend`, `git stash`, `git reset --soft/--mixed/--hard` unpushed, `git revert`, `git cherry-pick`, `git reflog`, detached `HEAD`) | Stage 2–5 | Pending | Practiced through real mistakes & guided drills |
+| Merge conflicts & manual resolution (`<<<<<<<` / `=======` / `>>>>>>>`, `git merge --abort`) | Stage 2–3 | Pending | Deliberate conflict drill between two branches |
+| Secrets hygiene (`.gitignore`, `.env`, never committing DB credentials, unpushed secret cleanup vs pushed-secret warning) | Stage 0 & 5 | In Progress | `.gitignore` in Stage 0; Postgres env config in Stage 5 |
+| Tags, semantic versioning (`v0.1.0`, `stage-1-done`), and GitHub Releases + build artifacts (`go build`) | Stage 1–5 | Pending | Stage-end tags & release notes |
+| GitHub Issues and linking PRs to issues | Stage 3–4 | Pending | Track Pulse bugs/tasks as real issues |
+| GitHub Actions and basic CI (`.github/workflows/ci.yml` running `go vet` and `go test -race ./...`) | Stage 4–5 | Pending | Runs automatically on PRs |
+| History forensics (`git blame`, `git bisect`) | Stage 6 | Pending | Used in the Stage 6 unfamiliar-codebase challenge |
+
+#### B. Deferred to a Future Project (Cannot Be Practiced Authentically in Pulse)
+Pulse is a solo local CLI/API project with no multi-person team or production server deployment, so these topics from the Field Guide will be covered in a dedicated later project:
+1. **Multi-developer PR reviews & strict branch protection rules:** Enforcing real required teammate approvals and resolving multi-author review threads (in Pulse, we do solo PRs + AI-simulated review comments).
+2. **Full CD & production deployment pipelines (`.github/workflows/deploy.yml`):** Automated staging/production deploys, manual deployment approval gates, tracking which commit SHA is live in production, and production rollback drills.
+3. **Real team push collisions & pushed-secret incident response:** Frequent `"fetch first"` remote push rejections from concurrent teammates, and team-wide secret rotation + history-scrubbing procedures.
 
 ---
 
@@ -167,7 +181,7 @@ Git and GitHub proficiency are **required completion criteria** for Pulse and ev
 | Stage | Focus | Status | Exit Check Criteria | Date Completed |
 |---|---|---|---|---|
 | **Stage 0** | Setup, Tools, Git Init, First Push | **Completed** | Runs trivial Go program, commits via terminal, pushes to GitHub | 2026-12-19 |
-| **Stage 1** | Hello, Pulse (`pulse check <url>`) | Not Started | Explains `err != nil` & why no exceptions; reads whole program aloud; ≥4 meaningful commits | — |
+| **Stage 1** | Hello, Pulse (`pulse check <url>`) | In Progress | Explains `err != nil` & why no exceptions; reads whole program aloud; ≥4 meaningful commits (4 done: `3b71b53`, `e43f31c`, `e0ace22`, `80e4277`) | — |
 | **Stage 2** | Many URLs (config, JSON, `internal/`, tests) | Not Started | Draws config-to-report data flow by hand; writes table-driven test unaided; `go test ./...` passes | — |
 | **Stage 3** | Make It Fast & Safe (goroutines, channels, `context`, `-race`) | Not Started | Explains goroutine vs thread & data races; `go test -race ./...` clean; clean Ctrl+C shutdown | — |
 | **Stage 4** | Make It a Service (`net/http` JSON API, middleware, `slog`, store interface) | Not Started | Traces any request through files from memory; explains middleware & store interface; `httptest` tests pass | — |
@@ -180,33 +194,85 @@ Git and GitHub proficiency are **required completion criteria** for Pulse and ev
 
 ### A. Concepts Covered
 - Version control purpose, `.git` database vs working tree, staging area (`git add`), commits (`git commit`), `git status` two comparisons, `.gitignore`, remotes (`origin`), `git push -u origin main`.
-- Go basics: `go version`, `go mod init` / `go.mod`, `gopls` in VS Code, `package main`, `import "fmt"`, `func main()`, `go run`.
+- Go basics: `go version`, `go mod init` / `go.mod`, package vs module vs module path, `gopls` in VS Code, `package main`, `import "fmt"`, `func main()`, `go run`, `go fmt ./...`, `go vet ./...`, `go build`, `./pulse`.
+- Git branching basics: `git branch`, `git switch -c` (vs older `git checkout -b`), branch naming (`feat/`), `git diff`, `git diff --staged`, `git log --oneline -n 3`.
+- Go variables & types: `:=` vs `var`, basic types (`string`, `int`, `bool`), zero values (`""`, `0`, `false`), unused local variable compile error (`declared and not used`).
+- `net/http` client basics: `http.Get`, its two return values (`resp *http.Response`, `err error`), redirects, and `resp.Body.Close()`.
+- HTTP status codes vs Go `error` values: 404/500 are completed replies with `err == nil`; `resp.StatusCode` / `resp.Status` hold the result.
+- Multiple return values and the blank identifier `_`.
+- `nil` and nil pointer dereference; reading a runtime panic and its stack trace (`main.go:10`, `exit status 2`).
+- `defer`: the call is delayed until the surrounding function returns, but its arguments are read at the `defer` line.
+- `time` package: `time.Now()` returns a `time.Time` clock reading; `time.Since(t)` returns a `time.Duration` (nanoseconds internally); `Duration.Milliseconds()` returns `int64` whole milliseconds.
+- `os` package & `os.Args`: a `[]string` slice of command-line arguments (`[0]` = program name); indexing, `len()`, and the `index out of range` runtime panic.
+- Slice: an ordered, index-numbered list of values of one type.
+- Comparison operators `!=` and the logical "or" `||` in an `if` condition; `return` to stop `main` early.
+- Source file (`main.go`) vs built binary (`./pulse`) vs `go run` (always compiles the current source).
+- Struct: `type Result struct { ... }` groups named fields of different types into one new type (introduced, not yet exercised).
 
 ### B. Concepts Verified as Understood
 *(Only add after passing: explain + read + modify + debug + why it works)*
-- Working tree vs staging area vs commit (explained accurately in learner's own words).
-- `.gitignore` purpose (correctly predicted ignored build binary won't appear in `git status`).
+- Working tree vs staging area vs commit (recalled cleanly on 2026-12-19, `R1` → 3d).
+- `git status` two-way comparison / staged + unstaged on same file (recalled cleanly on 2026-12-19, `R2` → 3d).
+- `.gitignore` purpose (correctly predicted compiled `pulse` binary won't appear in `git status`).
 - Basic Go entry file (`import "fmt"`, `func main()`, `fmt.Println` — predicted, typed, and ran cleanly).
+- Package vs module count (correctly answered 1 module, 2 packages after `internal/checker` example).
+- `http.Get` two return values and the error/status split (predicted working URL → `200` and missing host → error line; needed explanation for 404 before running `status: 404`; ran all three).
+- Why `resp` must not be used after ignoring `err` (explained the `_` nil pointer panic).
+- `defer` placement after the error check (spotted the misplaced `defer` in `git diff` and fixed it).
+- Latency measurement: read `go doc` for `time.Now` / `time.Since` / `Milliseconds`, converted a worked example (`12:00:05.500` → `12:00:05.720`) correctly to `220 ms` / `220,000,000` ns / `220`, and explained why `start` must come before `http.Get` (break test printed `0 ms` when moved after).
+- `os.Args` indexing: predicted the program name at `[0]` and the URL at `[1]` for `go run`, then `[2]` for `check <url>`; explained the `index out of range [2] with length 2` panic and fixed it with `len(os.Args) < 3`.
+- Argument validation with `||` and `!=` (verified `status https://example.com` prints usage and `check https://example.com` performs the check).
 
 ### C. Concepts Struggled With / Needs Revision
-- `git status` two-way comparison (why one file can appear in both staged and unstaged sections at once) — revisit via Recall `R2`.
-- `go.mod` definition & purpose (initially unclear; explained at end of Stage 0) — verify via Recall `R3`.
-- `package main` meaning (answered "idk" initially; explained, verify via Recall `R4`).
+- `go.mod` / module / package / module path exact definitions (needed plain-English breakdown without undefined terms) — verify via `R3` & `R5`.
+- `package main` meaning (re-explained) — verify via `R4`.
+- Zero value initially assumed to be `0` for `string` — verify via `R6`.
+- `nil` and pointer meaning needed plain-English re-explanation — verify via `R13`.
+- Why `defer` reads `resp.Body` at the `defer` line — re-explained; verify via `R12`.
+- Initially placed `defer resp.Body.Close()` inside `if err != nil` — caught via `git diff` review.
+- `R10` (404): answered that the 404 is stored "at server side" instead of in `resp.StatusCode` / `resp.Status` on the client — reset to 1d.
+- Ran the stale `./pulse` binary and expected it to reflect the edited `main.go` — needed an explanation of source vs built binary vs `go run`.
+- "Result struct + helper function" needed a step-back explanation (what a struct is, why the check moves into its own function) before any code.
 
 ### D. Exercises Completed
 - Initialized Git repo (`git init`), tested partial staging (`git add PULSE-PROJECT-SPEC.md` + `git status`), and created first commit (`71f91a6`).
 - Created public GitHub repo `sharath018/pulse` (`gh repo create`) and pushed `main` (`git push -u origin main`).
 - Initialized Go module (`go.mod`), wrote `main.go` (`Pulse is alive`), and ran it (`go run main.go`).
+- Created branch `feat/check-one-url` (`git switch -c`), keeping `main` clean at `f20aa25`.
+- Predicted, ran, broke (unused `latencyMs`), fixed, and modified sample result variables in `main.go`.
+- Ran `go fmt ./...`, `go vet ./...`, `go build`, `./pulse`, `git diff`, `git diff --staged`, and committed `3b71b53` (`feat: add sample check result variables`).
+- Predicted and ran `http.Get` for `https://example.com`, `https://httpbin.org/status/404`, and `https://pulse-missing-host.invalid`.
+- Broke the code: removed the error check → `declared and not used: err`; ignored `err` with `_` → `panic: runtime error: invalid memory address or nil pointer dereference` at `main.go:10`; tried `http://` → `http: no Host in request URL`.
+- Fixed the error check, added `defer resp.Body.Close()` after the `if` block, printed `resp.Status`, ran `go fmt ./...`, `go vet ./...`, `git diff`, `git diff --staged`, and committed `e43f31c` (`feat: check one URL with http.Get`).
+- Added latency with `time.Now()` / `time.Since(start).Milliseconds()`; broke it by moving `start` after `http.Get` (printed `0 ms`); fixed and committed `e0ace22` (`feat: measure request latency in milliseconds.`).
+- Added `os.Args` debug print in the wrong place → compiler error `non-declaration statement outside function body` (`main.go:10`); moved it inside `main`.
+- Switched `http.Get("https://example.com")` to `http.Get(os.Args[2])`; ran `go run main.go check` → `panic: index out of range [2] with length 2`; fixed with a `len(os.Args) < 3` guard; then found `status https://example.com` still ran, and tightened it to `len(os.Args) < 3 || os.Args[1] != "check"`.
+- Ran `go fmt ./...`, committed `80e4277` (`feat: read URL from command-line arguments`), and pushed with `git push` (branch tracks `origin/feat/check-one-url`).
+- Declared `type Result struct { URL string; StatusCode int; LatencyMs int64 }` in `main.go` (uncommitted at time of writing).
 
 ### E. Spaced Recall Queue
 *(Active recall schedule: 1 day → 3 days → 7 days → 14 days → Graduated. Reset to 1 day if answered incorrectly.)*
 
 | ID | Question | Type | Added | Next Review | Interval | Status |
 |---|---|---|---|---|---|---|
-| R1 | In Git, what is the difference between your working tree, staging area, and a commit? | Explain | 2026-12-19 | 2026-12-20 | 1d | Due |
-| R2 | Why can `git status` show the exact same file under both "Changes to be committed" and "Changes not staged for commit"? | Predict / Explain | 2026-12-19 | 2026-12-20 | 1d | Due |
-| R3 | What is `go.mod` for, and why do we create it at the project root? | Explain | 2026-12-19 | 2026-12-20 | 1d | Due |
-| R4 | What does `package main` tell Go when running a program? | Explain | 2026-12-19 | 2026-12-20 | 1d | Due |
+| R1 | In Git, what is the difference between your working tree, staging area, and a commit? | Explain | 2026-12-19 | 2026-12-22 | 3d | Overdue (not asked yet) |
+| R2 | Why can `git status` show the exact same file under both "Changes to be committed" and "Changes not staged for commit"? | Predict / Explain | 2026-12-19 | 2026-12-22 | 3d | Overdue (not asked yet) |
+| R3 | What is `go.mod` for, and why do we create it at the project root? | Explain | 2026-12-19 | 2026-12-24 | 3d | Scheduled |
+| R4 | What does `package main` tell Go when running a program? | Explain | 2026-12-19 | 2026-12-24 | 3d | Answered correctly 2026-12-21 |
+| R5 | What is the difference between a Go package, a Go module, and the module path? | Compare / Explain | 2026-12-20 | 2026-12-24 | 3d | Scheduled |
+| R6 | What is the zero value of `int`, `bool`, and `string` in Go? | Predict | 2026-12-20 | 2026-12-24 | 3d | Scheduled |
+| R7 | What happens in Go when you declare a local variable and never use it? | Explain | 2026-12-20 | 2026-12-24 | 3d | Scheduled |
+| R8 | What does `git switch -c feat/check-one-url` do, and does it change the commit `main` points to? | Explain | 2026-12-20 | 2026-12-24 | 3d | Answered correctly 2026-12-21 |
+| R9 | What two values does `http.Get` return, and what does `err != nil` mean? | Explain | 2026-12-21 | 2026-12-24 | 3d | Answered correctly 2026-12-21 |
+| R10 | A URL returns 404. Is `err` nil or non-nil, and where is the 404 stored? | Predict / Explain | 2026-12-21 | 2026-12-22 | 1d | Reset (partly wrong: said "server side") |
+| R11 | Why does reading `resp.StatusCode` after ignoring `err` with `_` cause a panic? | Explain | 2026-12-21 | 2026-12-24 | 3d | Answered correctly 2026-12-21 |
+| R12 | What does `defer resp.Body.Close()` do, and where should it go? | Explain | 2026-12-21 | 2026-12-24 | 3d | Answered correctly 2026-12-21 |
+| R13 | What is `nil`, and what does a nil pointer mean? | Explain | 2026-12-21 | 2026-12-24 | 3d | Answered correctly 2026-12-21 |
+| R14 | What is a struct in Go, and why did `checkURL` return a `Result` struct instead of three separate values? | Explain | 2026-12-23 | 2026-12-24 | 1d | New |
+| R15 | Compare `time.Now()`, `time.Since(t)` and `.Milliseconds()`: what does each return? | Compare | 2026-12-23 | 2026-12-24 | 1d | New |
+| R16 | What is `os.Args`, what is at index 0, and why check `len(os.Args)` first? | Explain | 2026-12-23 | 2026-12-24 | 1d | New |
+| R17 | What does `%w` do in `fmt.Errorf("check %s: %w", url, err)`? | Explain | 2026-12-23 | 2026-12-24 | 1d | New |
+| R18 | Why is `Result{}` not the same as `nil`? | Explain | 2026-12-23 | 2026-12-24 | 1d | New |
 
 ---
 
@@ -230,6 +296,43 @@ Git and GitHub proficiency are **required completion criteria** for Pulse and ev
   - Initialized Go module (`go mod init github.com/sharath018/pulse`), wrote `main.go` (`Pulse is alive`), and ran `go run main.go`.
   - Learner gave own-words teach-back for working tree, staging area, and commit; recorded 4 spaced-recall items (`R1`–`R4`) for Stage 1 opener.
 - **Stage 0 Exit Check:** Ran trivial Go program + committed + pushed to GitHub. Ready for Stage 1 (`pulse check <url>`).
+
+### Session 2 — Stage 1 Start: Branching, Variables, Zero Values & Go Tools (2026-12-19 / 2026-12-20)
+- **What happened:**
+  - Ran Stage 0 recall (`R1` and `R2` answered accurately → moved to 3d; `R3` and `R4` re-explained cleanly → kept at 1d).
+  - Added permanent rule to Section 2: **always define every new term in plain English before using it inside another explanation.**
+  - Verified `git switch --help` on Git `2.47.3` (`git switch` is newer than `git checkout`, still marked experimental in man page) and created branch `feat/check-one-url` (`main` stayed at `f20aa25`).
+  - Practiced Read → Predict → Run → Break → Fix → Modify with variables (`:=`, `var`), types (`string`, `int`, `bool`), zero values (predicted `0` for `string`, saw `""`), and unused variable compile error (`./main.go:7:2: declared and not used: latencyMs`).
+  - Refactored `var statusCode int = 200` / `var up bool = true` to `:=`, ran `go fmt ./...` (fixed trailing newline), `go vet ./...`, `go build`, `./pulse` (confirmed `.gitignore` hid `pulse`), `git diff`, `git diff --staged`, and committed `3b71b53` (`feat: add sample check result variables`).
+  - Stopped right before Step 3 (`http.Get` + `if err != nil` prediction) to resume tomorrow.
+- **Recall items added:** `R5`–`R8` (1d, due `2026-12-21`).
+- **Teach-back:** Pending learner's own 3–4 sentence entry in `docs/notes.md`.
+
+### Session 3 — Stage 1: `http.Get`, Errors & `defer` (2026-12-20 / 2026-12-21)
+- **What happened:**
+  - Ran due recall `R3`–`R8` from memory. Correct: `R3`, `R5`, `R6`, `R7` → moved to 3d (`2026-12-24`). `R4` (`package main`) could not be recalled and `R8` missed the second part → both reset to 1d (`2026-12-22`) after explanation.
+  - Read `go doc net/http.Get` together and broke down the signature, `Response`, `error`, `nil`, redirects, and why 404 is not a Go error.
+  - Ran Step 3 loop: predicted and ran `https://example.com` (`status: 200`), `https://httpbin.org/status/404` (`status: 404`), and `https://pulse-missing-host.invalid` (`error: ... no such host`).
+  - Break steps: removed error check → `declared and not used: err`; ignored `err` with `_` → runtime panic `nil pointer dereference` at `main.go:10`; tried `http://` → `http: no Host in request URL`.
+  - Fix: restored `err` and the `if err != nil` check. Modify: printed `resp.Status` and added `defer resp.Body.Close()` after the error check (caught initially placed inside the error branch via `git diff`).
+  - Committed `e43f31c` (`feat: check one URL with http.Get`).
+  - Learner completed teach-backs for Session 2 and Session 3 in `docs/notes.md`; added recall items `R9`–`R13`.
+  - Committed docs updates: `d7f4d32` (`docs: record stage 1 http.Get session and recall items`) and `ed9a91c` (`docs: add agent tutoring rules`).
+- **Next session focus:** recall `R4`, `R8`, `R9`–`R13`, then measuring latency with the `time` package.
+- **Open item:** None. After this wrap-up tracker update is committed, the working tree is clean.
+
+### Session 4 — Stage 1: Latency, `os.Args` & Argument Guards (2026-12-21 → 2026-12-23)
+- **What happened:**
+  - Opened with recall `R4`, `R8`, `R9`–`R13` from memory (a day early for the 1d items, run anyway). Correct: `R4`, `R8`, `R9`, `R11`, `R12`, `R13` → 3d (`2026-12-24`). `R10` was partly wrong (said the 404 lives "at server side") → reset to 1d. `R1`, `R2` were due `2026-12-22` but not asked yet.
+  - **Latency (`time`):** read `go doc time.Now`, `time.Since`, `Duration.Milliseconds`; worked a numeric example (`12:00:05.500` → `12:00:05.720` = 220 ms = 220,000,000 ns → `.Milliseconds()` = `220`); added `start := time.Now()` before `http.Get` and a latency print. Break: moved `start` after the request → `0 ms` (explained: the request is no longer inside the measured window, and sub-millisecond time is dropped by `Milliseconds()`).
+  - Committed `e0ace22` (`feat: measure request latency in milliseconds.`) and pushed the branch (`git push -u origin feat/check-one-url`).
+  - **`os.Args`:** read `go doc os.Args` (`var Args []string`), explained slices and indexes. Debug print placed outside `main` → `syntax error: non-declaration statement outside function body` (`main.go:10`); moved inside. Ran `go run main.go https://example.com`: `args: [/tmp/go-build.../exe/main https://example.com]`.
+  - Ran the stale `./pulse` binary (built 2026-12-20) and got old output (`https://example.com 200 true  42`). Explained: source file vs built binary vs `go run` (always compiles current source).
+  - Replaced the hardcoded URL with `os.Args[2]`; `go run main.go check` → `panic: index out of range [2] with length 2` (`main.go:11`); fixed with `if len(os.Args) < 3 { usage; return }`; then discovered `status <url>` still ran, and tightened to `len(os.Args) < 3 || os.Args[1] != "check"` (verified both branches).
+  - Committed `80e4277` (`feat: read URL from command-line arguments`) and pushed. That is the 4th feature commit (Stage 1 exit-check minimum).
+  - **Step 6 started:** explained struct vs function split, declared `type Result struct { URL string; StatusCode int; LatencyMs int64 }` in `main.go` (uncommitted). The `checkURL` helper function is not written yet.
+- **Teach-back:** Pending for the latency and `os.Args` steps in `docs/notes.md`.
+- **Open items:** `Result` struct block uncommitted; `checkURL` helper not yet written; PR/merge/tag `stage-1-done` not done yet; `R1`, `R2`, `R10` overdue.
 
 ---
 
