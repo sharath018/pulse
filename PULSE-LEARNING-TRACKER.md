@@ -268,6 +268,11 @@ Pulse is a solo local CLI/API project with no multi-person team or production se
 | R11 | Why does reading `resp.StatusCode` after ignoring `err` with `_` cause a panic? | Explain | 2026-12-21 | 2026-12-24 | 3d | Answered correctly 2026-12-21 |
 | R12 | What does `defer resp.Body.Close()` do, and where should it go? | Explain | 2026-12-21 | 2026-12-24 | 3d | Answered correctly 2026-12-21 |
 | R13 | What is `nil`, and what does a nil pointer mean? | Explain | 2026-12-21 | 2026-12-24 | 3d | Answered correctly 2026-12-21 |
+| R14 | What is a struct in Go, and why did `checkURL` return a `Result` struct instead of three separate values? | Explain | 2026-12-23 | 2026-12-24 | 1d | New |
+| R15 | Compare `time.Now()`, `time.Since(t)` and `.Milliseconds()`: what does each return? | Compare | 2026-12-23 | 2026-12-24 | 1d | New |
+| R16 | What is `os.Args`, what is at index 0, and why check `len(os.Args)` first? | Explain | 2026-12-23 | 2026-12-24 | 1d | New |
+| R17 | What does `%w` do in `fmt.Errorf("check %s: %w", url, err)`? | Explain | 2026-12-23 | 2026-12-24 | 1d | New |
+| R18 | Why is `Result{}` not the same as `nil`? | Explain | 2026-12-23 | 2026-12-24 | 1d | New |
 
 ---
 

@@ -18,3 +18,8 @@ Answer from memory first before checking notes.
 | Why does reading `resp.StatusCode` after ignoring `err` with `_` cause a panic? | Because the request failed, so `resp` is nil. Reading a field through a nil pointer is a nil pointer dereference, a runtime panic. | 2026-12-21 | 2026-12-24 | 3d | Correct 2026-12-21 |
 | What does `defer resp.Body.Close()` do, and where should it go? | It records `Close` to run when `main` returns, releasing the body and connection. It goes after the `if err != nil` block, on the success path. | 2026-12-21 | 2026-12-24 | 3d | Correct 2026-12-21 |
 | What is `nil`, and what does a nil pointer mean? | `nil` means no value. A nil pointer points to no data, so using it to read a field causes a panic. | 2026-12-21 | 2026-12-24 | 3d | Correct 2026-12-21 |
+| What is a struct in Go, and why did `checkURL` return a `Result` struct instead of three separate values? | To be written after checking. | 2026-12-23 | 2026-12-24 | 1d | New |
+| Compare `time.Now()`, `time.Since(t)` and `.Milliseconds()`: what does each return? | To be written after checking. | 2026-12-23 | 2026-12-24 | 1d | New |
+| What is `os.Args`, what is at index 0, and why check `len(os.Args)` first? | To be written after checking. | 2026-12-23 | 2026-12-24 | 1d | New |
+| What does `%w` do in `fmt.Errorf("check %s: %w", url, err)`? | To be written after checking. | 2026-12-23 | 2026-12-24 | 1d | New |
+| Why is `Result{}` not the same as `nil`? | To be written after checking. | 2026-12-23 | 2026-12-24 | 1d | New |
