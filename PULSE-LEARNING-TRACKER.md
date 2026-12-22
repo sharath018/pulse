@@ -8,15 +8,15 @@
 ## 1. Where We Left Off (Live Resume Point)
 
 - **Current Project:** Project 1 — Pulse (Service Health Checker)
-- **Current Stage:** Stage 1 — Hello, Pulse (**In Progress** on branch `feat/check-one-url`, latest commit `f771c41` (docs), latest feature commit `80e4277`, branch pushed to `origin`; `main.go` has an uncommitted `Result` struct block)
-- **Current Step:** Step 6 — `Result` struct + helper function (**In Progress**). The `Result` type is declared in `main.go` (uncommitted), the `checkURL` helper function is not written yet.
-- **Completed This Session (2026-12-21 → 2026-12-23):** recall run; latency with `time.Now` / `time.Since` / `.Milliseconds()` (commit `e0ace22`); `os.Args` reading + argument guard with `len` / `||` / `!=` (commit `80e4277`); branch pushed with `git push -u`.
-- **Waiting On Learner:** (1) Predict the zero-value output for `var r Result`; (2) write `checkURL(url string) (Result, error)` and use it in `main`; (3) commit, push, open + self-review the first PR, merge, tag `stage-1-done`; (4) teach-back + recall items.
+- **Current Stage:** Stage 1 **Completed** (merged to `main` via PR #1, merge commit `833390f`). Next: Stage 2 — Many URLs.
+- **Current Step:** Stage 1 exit check passed (read-aloud, `err != nil` / no-exceptions explanation, 5 feature commits). Remaining housekeeping: tag `stage-1-done`, delete the merged branch.
+- **Completed This Session (2026-12-21 → 2026-12-23):** recall run; latency (`time.Now` / `time.Since` / `.Milliseconds()`, `e0ace22`); `os.Args` + argument guard (`80e4277`); `Result` struct + `checkURL` helper with `%w` (`fcb60dc`); docs commits (`f771c41`, `b51766e`, `31ec6fb`); PR #1 opened, self-reviewed, merged; switched to `main` and pulled.
+- **Waiting On Learner:** (1) `git tag stage-1-done` + `git push origin stage-1-done`; (2) delete the merged branch (`git branch -d feat/check-one-url`, plus the remote one if it still exists); (3) start Stage 2 after recall.
 - **Files Created So Far:** `PULSE-PROJECT-SPEC.md`, `PULSE-LEARNING-TRACKER.md`, `AGENTS.md`, `.gitignore`, `README.md`, `docs/notes.md`, `docs/recall.md`, `go.mod`, `main.go`.
-- **Next Steps When Resuming Stage 1:**
-  1. **5-min Recall (no notes):** `R1`, `R2`, `R10` are overdue (due `2026-12-22`); `R3`, `R4`–`R9`, `R11`–`R13` are due `2026-12-24`.
-  2. **Finish Step 6:** predict `var r Result` zero values, then write the `checkURL` helper returning a `Result` (with error wrapping `%w`).
-  3. **Stage 1 exit:** read the whole program aloud, explain `err != nil` and why Go has no exceptions, commit, push, PR, self-review, merge, tag `stage-1-done`.
+- **Next Steps When Resuming (Stage 2):**
+  1. **5-min Recall (no notes):** `R1`, `R2`, `R10` are overdue (due `2026-12-22`); `R3`–`R9`, `R11`–`R18` are due `2026-12-24`.
+  2. **Stage 2 warm-up:** briefly re-use Stage 1 skills (run `pulse check <url>`, read `main.go`).
+  3. **Stage 2 start:** slices & maps, then `targets.json` + `encoding/json`, one small step at a time.
 
 ---
 
@@ -143,10 +143,10 @@ Git and GitHub proficiency are **required completion criteria** for Pulse and ev
 | What version control is & why it exists | Stage 0 | Practiced | Covered snapshots & why VCS exists |
 | Git repositories, `.git`, `HEAD`, and the working tree | Stage 0 | Practiced | `git init`, `.git`, working tree vs clean state |
 | Staging (`git add`, `git add -p`), commits, and inspecting history (`git status`, `git diff`, `git diff --staged`, `git log --oneline --graph`, `git show`) | Stage 0–2 | In Progress | Commits `71f91a6`, `f20aa25`, `3b71b53`, `94b2f05`, `e43f31c`, `d7f4d32`, `ed9a91c`, `4184322`, `e0ace22`, `80e4277`; practiced `git diff`, `git diff --staged`, `git show --stat HEAD`, `git diff HEAD~1`, `git log --oneline --graph --all` (tutor demo); `git add -p` still pending |
-| Remote repositories, `origin`, `git push`, `git fetch`, `git pull`, `git clone` | Stage 0–6 | In Progress | `sharath018/pulse` pushed; `git push -u origin feat/check-one-url` practiced; `git fetch origin`, `git ls-remote origin`, `git branch -vv` used to inspect the remote; `pull`/`clone` pending |
-| Branches (`git switch -c`, `git branch`, `git branch -d`), branch naming (`feat/`, `fix/`, `docs/`, `test/`), never working directly on `main` | Stage 1–2 | In Progress | Created and committed on `feat/check-one-url` (`git switch -c`); verified `main` stayed at `f20aa25` |
-| Merging (`git merge`, fast-forward vs merge commit) & keeping branches up to date (`git merge` vs `git rebase` essentials) | Stage 1–4 | Pending | |
-| Pull requests & review workflow (PR description What/Why/How to test/Risk, self-reviewing diff before push, responding to review comments, merge vs squash vs rebase merge on GitHub, deleting merged branches) | Stage 1–4 | Pending | First PR at Stage 1; simulated review feedback starting Stage 1–2 |
+| Remote repositories, `origin`, `git push`, `git fetch`, `git pull`, `git clone` | Stage 0–6 | In Progress | `sharath018/pulse` pushed; `git push -u origin feat/check-one-url` practiced; `git fetch origin`, `git ls-remote origin`, `git branch -vv` used to inspect the remote; `git switch main` + `git pull` practiced 2026-12-23; `clone` pending |
+| Branches (`git switch -c`, `git branch`, `git branch -d`), branch naming (`feat/`, `fix/`, `docs/`, `test/`), never working directly on `main` | Stage 1–2 | In Progress | `feat/check-one-url` created, merged via PR #1; `git branch -d` of the merged branch pending |
+| Merging (`git merge`, fast-forward vs merge commit) & keeping branches up to date (`git merge` vs `git rebase` essentials) | Stage 1–4 | In Progress | PR #1 merged on GitHub → merge commit `833390f` on `main`; local `git merge` and rebase still pending |
+| Pull requests & review workflow (PR description What/Why/How to test/Risk, self-reviewing diff before push, responding to review comments, merge vs squash vs rebase merge on GitHub, deleting merged branches) | Stage 1–4 | In Progress | PR #1 (`Stage 1: pulse check <url>`) opened and merged 2026-12-23; squash vs merge choice and deleting the merged branch next |
 | Undoing & recovering safely (`git restore`, `git restore --staged`, `git commit --amend`, `git stash`, `git reset --soft/--mixed/--hard` unpushed, `git revert`, `git cherry-pick`, `git reflog`, detached `HEAD`) | Stage 2–5 | Pending | Practiced through real mistakes & guided drills |
 | Merge conflicts & manual resolution (`<<<<<<<` / `=======` / `>>>>>>>`, `git merge --abort`) | Stage 2–3 | Pending | Deliberate conflict drill between two branches |
 | Secrets hygiene (`.gitignore`, `.env`, never committing DB credentials, unpushed secret cleanup vs pushed-secret warning) | Stage 0 & 5 | In Progress | `.gitignore` in Stage 0; Postgres env config in Stage 5 |
@@ -181,7 +181,7 @@ Pulse is a solo local CLI/API project with no multi-person team or production se
 | Stage | Focus | Status | Exit Check Criteria | Date Completed |
 |---|---|---|---|---|
 | **Stage 0** | Setup, Tools, Git Init, First Push | **Completed** | Runs trivial Go program, commits via terminal, pushes to GitHub | 2026-12-19 |
-| **Stage 1** | Hello, Pulse (`pulse check <url>`) | In Progress | Explains `err != nil` & why no exceptions; reads whole program aloud; ≥4 meaningful commits (4 done: `3b71b53`, `e43f31c`, `e0ace22`, `80e4277`) | — |
+| **Stage 1** | Hello, Pulse (`pulse check <url>`) | **Completed** | Explains `err != nil` & why no exceptions; reads whole program aloud; ≥4 meaningful commits (5 feature commits, PR #1 merged) | 2026-12-23 |
 | **Stage 2** | Many URLs (config, JSON, `internal/`, tests) | Not Started | Draws config-to-report data flow by hand; writes table-driven test unaided; `go test ./...` passes | — |
 | **Stage 3** | Make It Fast & Safe (goroutines, channels, `context`, `-race`) | Not Started | Explains goroutine vs thread & data races; `go test -race ./...` clean; clean Ctrl+C shutdown | — |
 | **Stage 4** | Make It a Service (`net/http` JSON API, middleware, `slog`, store interface) | Not Started | Traces any request through files from memory; explains middleware & store interface; `httptest` tests pass | — |
@@ -222,6 +222,9 @@ Pulse is a solo local CLI/API project with no multi-person team or production se
 - Latency measurement: read `go doc` for `time.Now` / `time.Since` / `Milliseconds`, converted a worked example (`12:00:05.500` → `12:00:05.720`) correctly to `220 ms` / `220,000,000` ns / `220`, and explained why `start` must come before `http.Get` (break test printed `0 ms` when moved after).
 - `os.Args` indexing: predicted the program name at `[0]` and the URL at `[1]` for `go run`, then `[2]` for `check <url>`; explained the `index out of range [2] with length 2` panic and fixed it with `len(os.Args) < 3`.
 - Argument validation with `||` and `!=` (verified `status https://example.com` prints usage and `check https://example.com` performs the check).
+- `Result` struct: predicted `{ 0 0}` / `"" 0 0` for `var r Result`, then used it as the function's output.
+- `checkURL(url string) (Result, error)` written by the learner, reviewed, and consumed by `main` (`result.StatusCode`, `result.LatencyMs`).
+- `%w` error wrapping (explained by the learner; `errors.Is` / `errors.As` unwrapping comes later).
 
 ### C. Concepts Struggled With / Needs Revision
 - `go.mod` / module / package / module path exact definitions (needed plain-English breakdown without undefined terms) — verify via `R3` & `R5`.
@@ -331,8 +334,9 @@ Pulse is a solo local CLI/API project with no multi-person team or production se
   - Replaced the hardcoded URL with `os.Args[2]`; `go run main.go check` → `panic: index out of range [2] with length 2` (`main.go:11`); fixed with `if len(os.Args) < 3 { usage; return }`; then discovered `status <url>` still ran, and tightened to `len(os.Args) < 3 || os.Args[1] != "check"` (verified both branches).
   - Committed `80e4277` (`feat: read URL from command-line arguments`) and pushed. That is the 4th feature commit (Stage 1 exit-check minimum).
   - **Step 6 started:** explained struct vs function split, declared `type Result struct { URL string; StatusCode int; LatencyMs int64 }` in `main.go` (uncommitted). The `checkURL` helper function is not written yet.
-- **Teach-back:** Pending for the latency and `os.Args` steps in `docs/notes.md`.
-- **Open items:** `Result` struct block uncommitted; `checkURL` helper not yet written; PR/merge/tag `stage-1-done` not done yet; `R1`, `R2`, `R10` overdue.
+- **Teach-back:** Written in `docs/notes.md` (2026-12-23 entry) for the struct + `checkURL` work.
+- **Stage 1 exit:** read-aloud done (guard, `os.Args`, `||`, `return`, `checkURL` call, struct fields, `defer` scope corrected), `err != nil` explained, exceptions-vs-error-values discussed. PR #1 opened, self-reviewed and merged (`833390f`) on 2026-12-23; learner switched to `main` and pulled.
+- **Open items:** tag `stage-1-done` and delete the merged branch; `R1`, `R2`, `R10` overdue; `%w` unwrapping and `error` as an interface are later-stage topics.
 
 ---
 
