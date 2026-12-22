@@ -1,8 +1,8 @@
 # Pulse — Personal Notes & Teach-Backs
 
-- **Current stage:** Stage 1 — Hello, Pulse (on branch `feat/check-one-url`, commit `e43f31c`)
+- **Current stage:** Stage 1 — Hello, Pulse (branch `feat/check-one-url`, commit `80e4277`, pushed; `Result` struct in progress)
 - **Stages completed:** Stage 0
-- **Open questions:** `package main`, `nil`/pointers, when `defer` reads its values (reinforcing in `docs/recall.md`)
+- **Open questions:** struct vs function split for `Result`; `package main`, `nil`/pointers, when `defer` reads its values (reinforcing in `docs/recall.md`)
 
 ---
 
