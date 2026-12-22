@@ -8,7 +8,7 @@
 ## 1. Where We Left Off (Live Resume Point)
 
 - **Current Project:** Project 1 — Pulse (Service Health Checker)
-- **Current Stage:** Stage 1 — Hello, Pulse (**In Progress** on branch `feat/check-one-url`, latest commit `80e4277`, branch pushed to `origin`; `main.go` has an uncommitted `Result` struct block)
+- **Current Stage:** Stage 1 — Hello, Pulse (**In Progress** on branch `feat/check-one-url`, latest commit `f771c41` (docs), latest feature commit `80e4277`, branch pushed to `origin`; `main.go` has an uncommitted `Result` struct block)
 - **Current Step:** Step 6 — `Result` struct + helper function (**In Progress**). The `Result` type is declared in `main.go` (uncommitted), the `checkURL` helper function is not written yet.
 - **Completed This Session (2026-12-21 → 2026-12-23):** recall run; latency with `time.Now` / `time.Since` / `.Milliseconds()` (commit `e0ace22`); `os.Args` reading + argument guard with `len` / `||` / `!=` (commit `80e4277`); branch pushed with `git push -u`.
 - **Waiting On Learner:** (1) Predict the zero-value output for `var r Result`; (2) write `checkURL(url string) (Result, error)` and use it in `main`; (3) commit, push, open + self-review the first PR, merge, tag `stage-1-done`; (4) teach-back + recall items.
